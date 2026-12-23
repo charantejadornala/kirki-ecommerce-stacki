@@ -28,25 +28,5 @@
       "description": "Modify currency, tax, shipping, and payment gateway configuration.",
       "default": true
     }
-  ],
-  "settings": [
-    {
-      "key": "stripePublishableKey",
-      "label": "Stripe Publishable Key",
-      "kind": "text",
-      "description": "Optional public Stripe key for generated Astro checkout forms."
-    },
-    {
-      "key": "stripeSecretKey",
-      "label": "Stripe Secret Key",
-      "kind": "secret",
-      "description": "Optional Stripe secret key (stored securely by Stacki, never committed)."
-    },
-    {
-      "key": "paypalClientId",
-      "label": "PayPal Client ID",
-      "kind": "text",
-      "description": "Optional PayPal client ID for Astro checkout."
-    }
   ]
 }
