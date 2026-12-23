@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 1,
+  "id": "kirki-ecommerce",
+  "name": "Kirki eCommerce",
+  "version": "1.1.0",
+  "description": "Complete eCommerce studio for Astro sites: product catalog, variants, inventory, coupons, currency, tax, shipping, and storefront components.",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "author": {
+    "github": "themeum"
+  },
+  "permissions": [
+    {
+      "id": "catalog.edit",
+      "label": "Edit Product Catalog & Coupons",
+      "description": "Create, update, and delete products, variants, inventory, and discount coupons.",
+      "default": true
+    },
+    {
+      "id": "storefront.generate",
+      "label": "Generate Astro Storefront Files",
+      "description": "Write Astro storefront pages, components, and store JSON data into the project.",
+      "default": true
+    },
+    {
+      "id": "settings.edit",
+      "label": "Edit Store Settings",
+      "description": "Modify currency, tax, shipping, and payment gateway configuration.",
+      "default": true
+    }
+  ],
+  "settings": [
+    {
+      "key": "stripePublishableKey",
+      "label": "Stripe Publishable Key",
+      "kind": "text",
+      "description": "Optional public Stripe key for generated Astro checkout forms."
+    },
+    {
+      "key": "stripeSecretKey",
+      "label": "Stripe Secret Key",
+      "kind": "secret",
+      "description": "Optional Stripe secret key (stored securely by Stacki, never committed)."
+    },
+    {
+      "key": "paypalClientId",
+      "label": "PayPal Client ID",
+      "kind": "text",
+      "description": "Optional PayPal client ID for Astro checkout."
+    }
+  ]
+}

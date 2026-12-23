@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kirki eCommerce</title>
+    <link rel="stylesheet" href="__stacki/ui.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="app-header">
+        <div class="brand-row">
+          <img src="icon.svg" alt="" class="brand-icon" width="22" height="22" />
+          <div class="brand-meta">
+            <h1 id="header-store-name" class="brand-title">Kirki eCommerce</h1>
+            <span id="header-store-stats" class="brand-subtitle">Loading store…</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <stacki-button id="btn-sync-json" size="sm" variant="secondary" title="Sync store.json to Astro project">Sync JSON</stacki-button>
+          <stacki-button id="btn-app-settings" size="sm" variant="ghost" title="App Settings & API Keys">Keys</stacki-button>
+        </div>
+      </header>
+
+      <section id="selection-bar" class="selection-bar hidden" aria-live="polite">
+        <div class="selection-info">
+          <span class="selection-label">Selected Element</span>
+          <strong id="selection-node-name" class="selection-node"></strong>
+        </div>
+        <div class="selection-controls">
+          <stacki-dropdown id="selection-product-dropdown" placeholder="Bind product…"></stacki-dropdown>
+          <stacki-button id="btn-inspect-bound" size="sm" variant="ghost" class="hidden">Edit</stacki-button>
+        </div>
+      </section>
+
+      <stacki-tabs id="main-tabs" value="catalog">
+        <div slot="tabs" class="tabs-bar">
+          <button data-tab="catalog">Catalog</button>
+          <button data-tab="storefront">Storefront</button>
+          <button data-tab="coupons">Coupons</button>
+          <button data-tab="settings">Settings</button>
+        </div>
+
+        <!-- CATALOG TAB -->
+        <div data-panel="catalog" class="tab-panel">
+          <div class="toolbar">
+            <stacki-search id="catalog-search" placeholder="Search products or SKU…"></stacki-search>
+            <div class="toolbar-row">
+              <stacki-dropdown id="catalog-category-filter" placeholder="All categories"></stacki-dropdown>
+              <stacki-button id="btn-new-product" size="sm" variant="primary">+ Product</stacki-button>
+            </div>
+          </div>
+
+          <div id="product-list" class="card-list"></div>
+
+          <section id="product-editor" class="editor-card hidden">
+            <div class="editor-header">
+              <h2 id="product-editor-title">Edit Product</h2>
+              <stacki-button id="btn-close-product-editor" size="sm" variant="ghost">Close</stacki-button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="prod-name">Product Name</label>
+                <stacki-input id="prod-name" placeholder="Merino Wool Crewneck"></stacki-input>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="prod-sku">SKU</label>
+                  <stacki-input id="prod-sku" placeholder="KRK-001"></stacki-input>
+                </div>
+                <div class="field">
+                  <label for="prod-category">Category</label>
+                  <stacki-dropdown id="prod-category" placeholder="Category"></stacki-dropdown>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="prod-price">Regular Price</label>
+                  <stacki-input id="prod-price" type="number" placeholder="99.00"></stacki-input>
+                </div>
+                <div class="field">
+                  <label for="prod-sale-price">Sale Price</label>
+                  <stacki-input id="prod-sale-price" type="number" placeholder="Optional"></stacki-input>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="prod-stock">Stock</label>
+                  <stacki-input id="prod-stock" type="number" placeholder="25"></stacki-input>
+                </div>
+                <div class="field">
+                  <label for="prod-ribbon">Promo Ribbon</label>
+                  <stacki-input id="prod-ribbon" placeholder="Sale, New, Bestseller"></stacki-input>
+                </div>
+              </div>
+              <div class="field">
+                <label for="prod-desc">Description</label>
+                <stacki-input id="prod-desc" placeholder="Short product summary…"></stacki-input>
+              </div>
+              <div class="switch-row">
+                <span>Featured in Storefront</span>
+                <stacki-switch id="prod-featured"></stacki-switch>
+              </div>
+              <div class="switch-row">
+                <span>Published</span>
+                <stacki-switch id="prod-published"></stacki-switch>
+              </div>
+            </div>
+
+            <div class="variants-section">
+              <div class="variants-header">
+                <h3>Variants (<span id="variants-count">0</span>)</h3>
+                <stacki-button id="btn-add-variant" size="sm" variant="secondary">+ Variant</stacki-button>
+              </div>
+              <div id="variants-list" class="variants-list"></div>
+            </div>
+
+            <div class="editor-actions">
+              <stacki-button id="btn-delete-product" size="sm" variant="danger">Delete</stacki-button>
+              <div class="spacer"></div>
+              <stacki-button id="btn-save-product" size="sm" variant="primary">Save Product</stacki-button>
+            </div>
+          </section>
+        </div>
+
+        <!-- STOREFRONT TAB -->
+        <div data-panel="storefront" class="tab-panel">
+          <section class="panel-card">
+            <div class="panel-card-head">
+              <h2>Astro Storefront Generator</h2>
+              <span id="storefront-status-pill" class="status-pill">Ready</span>
+            </div>
+            <p class="muted-copy">
+              Scaffold responsive Astro components and pages (<code>/shop</code>, <code>/cart</code>, <code>/checkout</code>, plus <code>store.json</code>) in one undoable step.
+            </p>
+            <div class="action-row">
+              <stacki-button id="btn-scaffold-storefront" size="sm" variant="primary">Generate Storefront Files</stacki-button>
+              <stacki-button id="btn-open-shop-page" size="sm" variant="secondary">Open /shop</stacki-button>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="switch-row">
+              <div>
+                <strong>Canvas Price &amp; Stock Overlays</strong>
+                <p class="muted-copy">Show live prices and stock badges on <code>data-kirki-product</code> elements.</p>
+              </div>
+              <stacki-switch id="switch-canvas-overlays"></stacki-switch>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-card-head">
+              <h2>Storefront Blocks</h2>
+              <span class="muted-copy">Drag onto canvas or click to insert</span>
+            </div>
+            <div id="blocks-list" class="card-list"></div>
+          </section>
+        </div>
+
+        <!-- COUPONS TAB -->
+        <div data-panel="coupons" class="tab-panel">
+          <div class="toolbar">
+            <div class="toolbar-row">
+              <stacki-search id="coupon-search" placeholder="Filter coupon codes…"></stacki-search>
+              <stacki-button id="btn-new-coupon" size="sm" variant="primary">+ Coupon</stacki-button>
+            </div>
+          </div>
+
+          <div id="coupon-list" class="card-list"></div>
+
+          <section id="coupon-editor" class="editor-card hidden">
+            <div class="editor-header">
+              <h2 id="coupon-editor-title">Edit Coupon</h2>
+              <stacki-button id="btn-close-coupon-editor" size="sm" variant="ghost">Close</stacki-button>
+            </div>
+            <div class="form-grid">
+              <div class="field-row">
+                <div class="field">
+                  <label for="coup-code">Coupon Code</label>
+                  <stacki-input id="coup-code" placeholder="SUMMER20"></stacki-input>
+                </div>
+                <div class="field">
+                  <label for="coup-type">Discount Type</label>
+                  <stacki-dropdown id="coup-type" placeholder="Type"></stacki-dropdown>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="coup-amount">Amount</label>
+                  <stacki-input id="coup-amount" type="number" placeholder="10"></stacki-input>
+                </div>
+                <div class="field">
+                  <label for="coup-min-spend">Min Spend</label>
+                  <stacki-input id="coup-min-spend" type="number" placeholder="50"></stacki-input>
+                </div>
+              </div>
+              <div class="switch-row">
+                <span>Active</span>
+                <stacki-switch id="coup-active"></stacki-switch>
+              </div>
+              <div class="switch-row">
+                <span>Includes Free Shipping</span>
+                <stacki-switch id="coup-free-ship"></stacki-switch>
+              </div>
+            </div>
+            <div class="editor-actions">
+              <stacki-button id="btn-delete-coupon" size="sm" variant="danger">Delete</stacki-button>
+              <div class="spacer"></div>
+              <stacki-button id="btn-save-coupon" size="sm" variant="primary">Save Coupon</stacki-button>
+            </div>
+          </section>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div data-panel="settings" class="tab-panel">
+          <section class="panel-card">
+            <h2>Industry Preset</h2>
+            <p class="muted-copy">Switch presets to load curated categories and sample products for your store.</p>
+            <div class="field-row">
+              <stacki-dropdown id="setting-industry" placeholder="Industry"></stacki-dropdown>
+              <stacki-button id="btn-apply-preset" size="sm" variant="secondary">Load Preset</stacki-button>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>General &amp; Currency</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="setting-store-name">Store Name</label>
+                <stacki-input id="setting-store-name"></stacki-input>
+              </div>
+              <div class="field">
+                <label for="setting-tagline">Tagline</label>
+                <stacki-input id="setting-tagline"></stacki-input>
+              </div>
+              <div class="field">
+                <label for="setting-currency">Currency</label>
+                <stacki-dropdown id="setting-currency"></stacki-dropdown>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>Tax &amp; EU VAT</h2>
+            <div class="form-grid">
+              <div class="switch-row">
+                <span>Enable Tax Calculation</span>
+                <stacki-switch id="setting-tax-enabled"></stacki-switch>
+              </div>
+              <div class="switch-row">
+                <span>Prices Include Tax</span>
+                <stacki-switch id="setting-tax-inclusive"></stacki-switch>
+              </div>
+              <div class="switch-row">
+                <span>EU VAT Reverse Charge</span>
+                <stacki-switch id="setting-eu-vat"></stacki-switch>
+              </div>
+              <div class="field">
+                <label for="setting-tax-rate">Default Tax Rate (%)</label>
+                <stacki-input id="setting-tax-rate" type="number"></stacki-input>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>Shipping</h2>
+            <div class="form-grid">
+              <div class="switch-row">
+                <span>Enable Shipping</span>
+                <stacki-switch id="setting-ship-enabled"></stacki-switch>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="setting-ship-flat">Flat Rate</label>
+                  <stacki-input id="setting-ship-flat" type="number"></stacki-input>
+                </div>
+                <div class="field">
+                  <label for="setting-ship-free">Free Over</label>
+                  <stacki-input id="setting-ship-free" type="number"></stacki-input>
+                </div>
+              </div>
+              <div class="switch-row">
+                <span>Allow Local Pickup</span>
+                <stacki-switch id="setting-local-pickup"></stacki-switch>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>Payment Gateways</h2>
+            <div class="form-grid">
+              <div class="switch-row">
+                <span>Stripe (Cards)</span>
+                <stacki-switch id="setting-pay-stripe"></stacki-switch>
+              </div>
+              <div class="switch-row">
+                <span>PayPal</span>
+                <stacki-switch id="setting-pay-paypal"></stacki-switch>
+              </div>
+              <div class="switch-row">
+                <span>Cash on Delivery</span>
+                <stacki-switch id="setting-pay-cod"></stacki-switch>
+              </div>
+              <div class="switch-row">
+                <span>Bank Transfer</span>
+                <stacki-switch id="setting-pay-bank"></stacki-switch>
+              </div>
+            </div>
+            <div class="action-row" style="margin-top: 10px;">
+              <stacki-button id="btn-save-settings" size="sm" variant="primary">Save Settings</stacki-button>
+            </div>
+          </section>
+        </div>
+      </stacki-tabs>
+    </div>
+
+    <script src="stacki-sdk.js"></script>
+    <script src="__stacki/ui.js"></script>
+    <script src="store-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
