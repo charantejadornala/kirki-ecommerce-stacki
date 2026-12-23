@@ -324,7 +324,7 @@
   }
 
   async function saveProductEditor() {
-    if (!(await canPerform('catalog.edit'))) return;
+    if (!(await canPerform('catalog-edit'))) return;
 
     const name = String(getVal($('prod-name'))).trim();
     if (!name) {
@@ -373,7 +373,7 @@
   }
 
   async function deleteEditingProduct() {
-    if (!(await canPerform('catalog.edit'))) return;
+    if (!(await canPerform('catalog-edit'))) return;
     const product = state.store.products.find((p) => p.id === state.editingProductId);
     if (!product) return;
 
@@ -461,7 +461,7 @@
   }
 
   async function saveCouponEditor() {
-    if (!(await canPerform('catalog.edit'))) return;
+    if (!(await canPerform('catalog-edit'))) return;
     const code = String(getVal($('coup-code'))).trim().toUpperCase();
     if (!code) {
       await stacki.ui.notify({ message: 'Coupon code is required.', kind: 'warning' });
@@ -496,7 +496,7 @@
   }
 
   async function deleteEditingCoupon() {
-    if (!(await canPerform('catalog.edit'))) return;
+    if (!(await canPerform('catalog-edit'))) return;
     const coupon = state.store.coupons.find((c) => c.id === state.editingCouponId);
     if (!coupon) return;
 
@@ -537,7 +537,7 @@
   }
 
   async function saveSettings() {
-    if (!(await canPerform('settings.edit'))) return;
+    if (!(await canPerform('settings-edit'))) return;
     const code = String(getVal($('setting-currency'))) || 'USD';
     const curDef = CURRENCIES.find((c) => c.code === code) || CURRENCIES[0];
 
@@ -579,7 +579,7 @@
   }
 
   async function applyIndustryPreset() {
-    if (!(await canPerform('catalog.edit'))) return;
+    if (!(await canPerform('catalog-edit'))) return;
     const nextIndustry = String(getVal($('setting-industry'))) || 'fashion';
     const ok = await stackiConfirm({
       title: 'Load industry preset?',
@@ -650,7 +650,7 @@
   }
 
   async function scaffoldAstroStorefront() {
-    if (!(await canPerform('storefront.generate'))) return;
+    if (!(await canPerform('storefront-generate'))) return;
     if (!(await canWriteFiles())) return;
 
     const files = buildAstroFiles(state.store);

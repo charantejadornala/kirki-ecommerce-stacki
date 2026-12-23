@@ -11,19 +11,19 @@
   },
   "permissions": [
     {
-      "id": "catalog.edit",
+      "id": "catalog-edit",
       "label": "Edit Product Catalog & Coupons",
       "description": "Create, update, and delete products, variants, inventory, and discount coupons.",
       "default": true
     },
     {
-      "id": "storefront.generate",
+      "id": "storefront-generate",
       "label": "Generate Astro Storefront Files",
       "description": "Write Astro storefront pages, components, and store JSON data into the project.",
       "default": true
     },
     {
-      "id": "settings.edit",
+      "id": "settings-edit",
       "label": "Edit Store Settings",
       "description": "Modify currency, tax, shipping, and payment gateway configuration.",
       "default": true
